@@ -1543,6 +1543,13 @@ const _pt23=onPaint;onPaint=function(){_pt23();const a=$('oa');if(a&&ON.adm)a.in
 
 /* ===== مرحله ۲۵: همگام‌سازی صفحه بعد از شروع آنلاین + نوار خطا ===== */
 (()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#5a1111;color:#fff;font:11px monospace;padding:4px 8px;display:none;direction:ltr;text-align:left;max-height:30vh;overflow:auto';b.onclick=()=>{b.style.display='none'};document.body.appendChild(b);const sh=m=>{b.style.display='block';b.textContent=(m+'\n'+b.textContent).slice(0,600)};addEventListener('error',e=>sh((e.message||'error')+' @'+(e.lineno||'')+':'+(e.colno||'')));addEventListener('unhandledrejection',e=>sh('promise: '+((e.reason&&e.reason.message)||e.reason)))})();
-const _oc25=onClaim;onClaim=async function(id){const f0=flash;let m='';flash=t=>{m=t};try{await _oc25(id)}finally{flash=f0}try{if(S&&S.online&&S.c==id)enter()}catch(e){}if(m)modal('⚠️ شروع بازی آنلاین انجام نشد','<p style="line-height:1.9">'+esc(m)+'</p><button class="g" style="width:100%" onclick="closeM()">باشه</button>')};
+const modalMsg=h=>modal('⚠️ شروع بازی آنلاین انجام نشد','<p style="line-height:1.9;font-size:13px">'+h+'</p><button class="g" style="width:100%" onclick="closeM()">باشه</button>');
+onClaim=async function(id){const n=ON.pend,st=[],TT=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code:'TIMEOUT'}),ms))]);
+const step=async(nm,fn)=>{try{const r=await TT(fn(),8000);st.push('✅ '+nm);return r}catch(e){st.push('❌ '+nm+': '+esc(String((e&&(e.code||e.message))||e)));throw e}};
+try{try{const r=await step('نام مستعار',()=>R('nicks/'+nk(ON.nick)).transaction(c=>{if(c&&c!==ON.uid)return;return ON.uid}));if(!r.committed){ON.pend=null;showMenu();return modalMsg('این نام مستعار قبلاً گرفته شده؛ نام دیگری بگذار.')}}catch(e){}
+const r2=await step('ثبت کشور',()=>R('claims/'+n+'_'+id).transaction(cur=>{if(cur&&cur.owner!==ON.uid)return;return{owner:ON.uid,nick:ON.nick,srv:n,c:id,t:Date.now()}}));
+if(!r2.committed)return modalMsg('این کشور در سرور '+fmt(n)+' قبلاً گرفته شده؛ کشور دیگری انتخاب کن.');
+await step('ثبت بازیکن',()=>R('players/'+ON.uid).set({uid:ON.uid,nick:ON.nick,srv:n,c:id,t:Date.now()}))}catch(e){return modalMsg('خطا در شروع بازی آنلاین:<br><span dir="ltr" style="display:block;text-align:left;font-size:12px">'+st.join('<br>')+'</span>')}
+try{ON.pend=null;ON.starting=1;_sg(id);S.online={srv:n};ON.starting=0;save();onScore(1);enter()}catch(e){ON.starting=0;modalMsg('خطا هنگام ساخت بازی: '+esc(String(e&&e.message||e)))}};
 </script>
 </body></html>
