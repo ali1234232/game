@@ -604,7 +604,7 @@ const _drawF=draw;draw=function(t){cbPrebuild();return _drawF(t)};
 /* خلوت‌سازی: نوار بالا و منوی پایین */
 function resM(){modal('📦 منابع',RES.map(x=>`<div class="row"><span>${x[1]} ${x[2]}</span><b>${fmt(S.r[x[0]])}</b></div>`).join(''))}
 hud=function(){const r=S.r;$('top').innerHTML=RES.slice(0,4).map(x=>`<span>${x[1]} ${fmt(r[x[0]])}</span>`).join('')+`<span onclick="resM()" style="cursor:pointer">➕</span><span>⚔️ ${fmt(S.W[S.c].mil)}</span><span>${mood()} ${fmt(S.h)}٪</span>`+(S.vip?'<span>👑</span>':'')+`<span>${BY[S.c].f}</span>`;const d=$('dt');if(d)d.textContent=dateStr()};
-const NAVALL=[['🏛️','کشور','country'],['💰','اقتصاد','econ'],['⚔️','ارتش','army'],['🚀','حمله','atkM'],['🏗️','ساخت پایگاه','buildM'],['🏚️','خسارت‌ها','dmgM'],['⬆️','تقویت','upM'],['🌐','دیپلماسی','dip'],['🧪','تحقیقات','tech'],['📰','اخبار','newsM'],['📊','رتبه‌بندی','rankM'],['🛒','فروشگاه','storeM'],['👑','VIP','vipM'],['🏆','دستاوردها','achM'],['🎮','حالت بازی','modeM'],['📖','راهنما','tutM'],['🎖️','فرماندهان','cmM'],['🗺️','قلمرو','terrM'],['🕵️','جاسوسی','spyM'],['🇺🇳','سازمان ملل','unM'],['🌍','آنلاین','onlineM'],['⚙️','تنظیمات','setM']];
+const NAVALL=[['🏛️','کشور','country'],['💰','اقتصاد','econ'],['⚔️','ارتش','army'],['🚀','حمله','atkM'],['🏗️','ساخت پایگاه','buildM'],['🏚️','خسارت‌ها','dmgM'],['⬆️','تقویت','upM'],['🌐','دیپلماسی','dip'],['🧪','تحقیقات','tech'],['📰','اخبار','newsM'],['📊','رتبه‌بندی','rankM'],['🛒','فروشگاه','storeM'],['👑','VIP','vipM'],['🏆','دستاوردها','achM'],['🎮','حالت بازی','modeM'],['📖','راهنما','tutM'],['🎖️','فرماندهان','cmM'],['🗺️','قلمرو','terrM'],['🕵️','جاسوسی','spyM'],['🇺🇳','سازمان ملل','unM'],['⚙️','تنظیمات','setM']];
 navI=function(){$('nav').innerHTML=NAVALL.slice(0,9).map(x=>`<button onclick="${x[2]}()">${x[0]}<br>${x[1]}</button>`).join('')+'<button onclick="moreM()">☰<br>بیشتر</button>'};
 function moreM(){modal('☰ بیشتر','<div class="grid">'+NAVALL.slice(9).map(x=>`<button onclick="closeM();${x[2]}()">${x[0]}<br>${x[1]}</button>`).join('')+'</div>')}
 
@@ -911,11 +911,11 @@ $('cvu').onclick=()=>{const p=$('cvp');p.innerHTML=upH();p.style.display=(p.styl
 $('cvl').onclick=()=>{const p=$('cvp');p.innerHTML=lH();p.style.display=(p.style.display=='block'&&p.dataset.k=='l')?'none':'block';p.dataset.k='l'};
 $('cvb').onclick=()=>{const p=$('cvp');p.innerHTML=LOT.map((x,i)=>'<button style="display:block;width:100%;margin:3px 0" data-t="'+i+'">'+x[0]+' ('+fmt(x[1])+' 💰)</button>').join('')+MLOT.map((x,i)=>'<button style="display:block;width:100%;margin:3px 0" data-m="'+i+'">'+x[0]+' ('+fmt(x[1])+' 💰)</button>').join('')+'<button style="display:block;width:100%;margin:3px 0" data-r="1">📡 رادار وسط شهر (۷۰۰ 💰)</button><small>زمین سبز خالی، وسط شهر و کوه‌های مرزی</small>';p.style.display=(p.style.display=='block'&&p.dataset.k=='b')?'none':'block';p.dataset.k='b'};
 $('cvp').onclick=e=>{const d=e.target.dataset;if(d.u){say(upBuy(d.u));$('cvp').innerHTML=upH();return}if(d.v!=null){vw(+d.v);return}if(d.r){radB();return}const mt=d.m;if(mt!=null){mtB(+mt);return}const t=d.t;if(t==null)return;const c=LOT[t][1];if(!can(c)){say('⚠️ پول کافی نیست');return}let l=null;for(let j=4;j<N-3&&!l;j+=3)for(let i=1;i<9&&!l;i+=2)if(!S.lots.some(q=>q.i==i&&q.j==j))l={t:+t,i,j,d:0};if(!l){say('زمین خالی تمام شد');return}S.r.money-=c;S.lots.push(l);const x=off+l.i*CL+11,z=off+l.j*CL+11;jobs.push({k:'n',l,x,z,dur:18+l.t*5});BAT={x,z};setMode(7);$('cvp').style.display='none';hud();save();say('🏗️ ساخت '+LOT[l.t][0]+' شروع شد • کارگرها در راه‌اند')}}
-if(o.auto)setTimeout(()=>{attack();attackJ();attackG()},900);function loop(now){raf=requestAnimationFrame(loop);const CA=cityAnimOk();if(now-(loop.l||0)<30)return;loop.l=now;const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
-if(CA)cs.forEach((q,i)=>{q.t+=q.dr*q.sp*dt;if(q.t>half)q.t=-half;if(q.t<-half)q.t=half;const rc=off+q.r*CL-q.dr*1.5;if(q.ax==0){D.position.set(q.t,0,rc);D.rotation.y=q.dr>0?Math.PI/2:-Math.PI/2}else{D.position.set(rc,0,q.t);D.rotation.y=q.dr>0?0:Math.PI}D.updateMatrix();[cb,cc,cf,cr].forEach(m=>m.setMatrixAt(i,D.matrix))});[cb,cc,cf,cr].forEach(m=>m.instanceMatrix.needsUpdate=true);D.rotation.y=0;
-if(CA)rd.forEach(r=>r.rotation.y+=dt*1.6);if(wvF&&CA)wvF(T);
+if(o.auto)setTimeout(()=>{attack();attackJ();attackG()},900);function loop(now){raf=requestAnimationFrame(loop);if(now-(loop.l||0)<30)return;loop.l=now;const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+cs.forEach((q,i)=>{q.t+=q.dr*q.sp*dt;if(q.t>half)q.t=-half;if(q.t<-half)q.t=half;const rc=off+q.r*CL-q.dr*1.5;if(q.ax==0){D.position.set(q.t,0,rc);D.rotation.y=q.dr>0?Math.PI/2:-Math.PI/2}else{D.position.set(rc,0,q.t);D.rotation.y=q.dr>0?0:Math.PI}D.updateMatrix();[cb,cc,cf,cr].forEach(m=>m.setMatrixAt(i,D.matrix))});[cb,cc,cf,cr].forEach(m=>m.instanceMatrix.needsUpdate=true);D.rotation.y=0;
+rd.forEach(r=>r.rotation.y+=dt*1.6);if(wvF)wvF(T);
 
-if(CA)ships.forEach(s=>{s.a+=s.s*dt;s.g.position.set(N*CL/2+80+s.r,0,Math.sin(s.a)*600);s.g.rotation.y=Math.cos(s.a)*s.s>0?0:Math.PI});wtx.offset.x+=dt*.003;wtx.offset.y+=dt*.002;
+ships.forEach(s=>{s.a+=s.s*dt;s.g.position.set(N*CL/2+80+s.r,0,Math.sin(s.a)*600);s.g.rotation.y=Math.cos(s.a)*s.s>0?0:Math.PI});wtx.offset.x+=dt*.003;wtx.offset.y+=dt*.002;
 if(fall.length){for(let i=fall.length-1;i>=0;i--){const f=fall[i];f.t+=dt;if(f.t<0)continue;const k=Math.min(1,f.t/2.2),sc2=Math.max(.1,1-k*k),b=f.b,sx=1-.25*k;for(let v=0;v<24;v++){const q=(b.v+v)*3;pos.array[q]=b.x+(P0[q]-b.x)*sx;pos.array[q+2]=b.z+(P0[q+2]-b.z)*sx;pos.array[q+1]=.3+(P0[q+1]-.3)*sc2}if(Math.random()<dt*14)puff(new THREE.Vector3(b.x+(Math.random()-.5)*6,2+Math.random()*b.hh*sc2,b.z+(Math.random()-.5)*6),11,2,0x9a9288,4);if(k>=1)fall.splice(i,1)}pos.needsUpdate=true}
 ms.forEach(m=>{if(m.done)return;const f=(T-m.t0)/m.Tm;if(f<0)return;m.g.visible=true;const P=mp(m,f),Q=mp(m,f+.01);m.g.position.set(P[0],P[1],P[2]);m.g.lookAt(Q[0],Q[1],Q[2]);m.pf-=dt;if(m.pf<=0){m.pf=.16;puff(m.g.position,4,1.2,0xdddddd)}
 if(m.q){const g=(T-m.il)/m.dur;if(g>=0&&g<=1){if(!m.ql){m.ql=1;snd13('launch')}m.q.visible=true;const a=m.b;m.q.position.set(a.x+(m.ip[0]-a.x)*g,4+(m.ip[1]-4)*g,a.z+(m.ip[2]-a.z)*g);m.q.lookAt(m.ip[0],m.ip[1],m.ip[2]);m.qp-=dt;if(m.qp<=0){m.qp=.1;puff(m.q.position,3,.8,0xffffff)}}}
@@ -933,7 +933,7 @@ else if(mode==6){const cp=Math.cos(po);cam.position.set(Math.cos(yo)*cp*zo,Math.
 else if(mode==7){const b=BAT||{x:0,z:0},a=T*.1+yo,by=b.y||0;cam.position.set(b.x+Math.cos(a)*105,52+by,b.z+Math.sin(a)*105);cam.lookAt(b.x,6+by,b.z)}
 else{const x=((T*(mode?9:16))%(N*CL))-half,z=off+Math.floor(N/2)*CL+(mode?1.5:0),y=mode?2.4:15;cam.position.set(x,y,z);cam.lookAt(x+Math.cos(yo)*30,y-(mode?0:5),z+Math.sin(yo)*30)}
 if(shake>.02){cam.position.x+=(Math.random()-.5)*shake*4;cam.position.y+=(Math.random()-.5)*shake*4;shake*=.93}
-if(CA){wkUpd(dt);pplUpd(dt)}eyeUpd();radUpd();R.render(sc,cam)}raf=requestAnimationFrame(loop)}
+wkUpd(dt);pplUpd(dt);eyeUpd();radUpd();R.render(sc,cam)}raf=requestAnimationFrame(loop)}
 
 function cityAlert(o){const old=$('cal');if(old)old.remove();const b=document.createElement('button');b.id='cal';b.style.cssText='position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:9999;background:#c0392b;color:#fff;border:2px solid #fff;border-radius:12px;padding:10px 16px;font-size:15px;font-family:inherit';b.textContent='🚨 '+BY[o].n+' به شما حمله کرد! برای دیدن شهر ضربه بزنید 🏙️';b.onclick=()=>{b.remove();closeM();loadThree(()=>startCity(S.c,{mode:1,src:o,auto:1}))};document.body.appendChild(b);setTimeout(()=>b.remove(),3000)}
 const _pa=playerAttacked;playerAttacked=function(o){_pa.apply(this,arguments);try{cityAlert(o)}catch(e){}};
@@ -943,64 +943,6 @@ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t0=a.cu
 if(k==2){const os=a.createOscillator(),og=a.createGain();os.frequency.setValueAtTime(90,t0);os.frequency.exponentialRampToValueAtTime(28,t0+.9);og.gain.setValueAtTime(.9,t0);og.gain.exponentialRampToValueAtTime(.001,t0+.9);os.connect(og);og.connect(a.destination);os.start();os.stop(t0+1)}}catch(e){}}
 function sfxE(e,k){if(!e.sd){e.sd=1;if(ep(e,1,0)[2]>0)sfx(k)}}
 buildWorld();saveG();showMenu();
-</script><script>
-/* ---------- online via Firebase Realtime Database ---------- */
-const FBCFG={apiKey:"AIzaSyARpc4Gu-4bNGYIuN7XJ3kzubl16L3tv-I",authDomain:"sgfhkx-690fc.firebaseapp.com",databaseURL:"https://sgfhkx-690fc-default-rtdb.firebaseio.com",projectId:"sgfhkx-690fc",storageBucket:"sgfhkx-690fc.firebasestorage.app",messagingSenderId:"669901583819",appId:"1:669901583819:web:e7c20ca41e988d1f92b24e"};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let ON={db:null,uid:null,adm:false,hasAdm:false,fail:0,tab:'c',chat:[],board:[],pl:{},blk:{},me:null,cs:0,cr:null,last:0,pend:null,starting:0,nick:ld('ma3_nick')||''};
-const R=p=>ON.db.ref(p),okId=u=>/^[\w-]+$/.test(String(u));
-function onLoad(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
-(async()=>{try{const b='https://www.gstatic.com/firebasejs/10.12.2/';await onLoad(b+'firebase-app-compat.js');await onLoad(b+'firebase-auth-compat.js');await onLoad(b+'firebase-database-compat.js');
-firebase.initializeApp(FBCFG);firebase.auth().onAuthStateChanged(u=>{if(u&&!ON.db){ON.uid=u.uid;ON.db=(()=>{try{firebase.database.INTERNAL.forceLongPolling()}catch(e){}return firebase.database()})();onSub()}});await firebase.auth().signInAnonymously()}catch(e){ON.fail=1}})();
-function onSub(){
-R('players').on('value',s=>{ON.pl=s.val()||{};ON.me=ON.pl[ON.uid]||null;onChatSub();onPaint()});
-R('blocked').on('value',s=>{ON.blk=s.val()||{};onPaint()});
-R('admins').on('value',s=>{const v=s.val()||{};ON.adm=v[ON.uid]===true;ON.hasAdm=Object.keys(v).length>0;onPaint()});
-R('board').orderByChild('score').limitToLast(300).on('value',s=>{const a=[];s.forEach(c=>{a.push(c.val())});ON.board=a.sort((x,y)=>(y.score||0)-(x.score||0));onPaint()})}
-function onChatSub(){const n=ON.me?ON.me.srv:0;if(n==ON.cs)return;if(ON.cr)ON.cr.off();ON.cs=n;ON.chat=[];if(!n)return;
-ON.cr=R('chat/'+n).orderByChild('t').limitToLast(50);ON.cr.on('value',s=>{const a=[];s.forEach(c=>{a.push(c.val())});ON.chat=a;onPaint()})}
-function onPaint(){const sv=ON.me?ON.me.srv:0,b=$('ob'),c=$('ol'),a=$('oa');
-if(b){const L=ON.board.filter(x=>x.srv==sv&&!ON.blk[x.uid]);b.innerHTML=L.length?L.map((x,i)=>`<div class="row"><span>${fmt(i+1)}. ${esc(x.f||'')} ${esc(x.nick||'؟')} <small>${esc(x.cn||'')}</small></span><b>${fmt(x.score||0)}</b></div>`).join(''):'هنوز کسی امتیازی ثبت نکرده.'}
-if(c){c.innerHTML=ON.chat.filter(m=>!ON.blk[m.uid]).map(m=>`<div class="row"><span><b>${esc(m.f||'')} ${esc(m.nick||'؟')}:</b> ${esc(m.text||'')}</span>${ON.adm&&okId(m.uid)&&m.uid!=ON.uid?`<button onclick="onBlock('${m.uid}')">🚫</button>`:''}</div>`).join('')||'هنوز پیامی نیست.';c.scrollTop=c.scrollHeight}
-if(a){if(!ON.hasAdm)a.innerHTML='<p style="font-size:12px">هنوز ادمینی تعیین نشده. اولین نفری که دکمهٔ زیر را بزند ادمین می‌شود؛ پس قبل از دادن لینک به دیگران، خودت بزن.</p><button class="g" onclick="onBecomeAdmin()">👑 ادمین شدن</button>';
-else if(ON.adm){const L=Object.keys(ON.blk);a.innerHTML='<p style="font-size:12px;opacity:.8">برای مسدود کردن، در تب چت کنار پیام فرد دکمهٔ 🚫 را بزن.</p>'+(L.length?L.map(u=>`<div class="row"><span>🚫 ${esc((ON.blk[u]||{}).nick||u)}</span>${okId(u)?`<button onclick="onUnblock('${u}')">رفع مسدودی</button>`:''}</div>`).join(''):'کسی مسدود نیست.')}
-else a.innerHTML='فقط ادمین به این بخش دسترسی دارد.'}}
-function omsg(t){const e=$('omsg');if(e)e.textContent=t}
-function onNick(v){ON.nick=v.trim().slice(0,16);store('ma3_nick',ON.nick)}
-function onBecomeAdmin(){R('admins/'+ON.uid).set(true).then(()=>omsg('ادمین شدی ✅')).catch(()=>omsg('انجام نشد؛ شاید ادمین دیگری وجود دارد.'))}
-function onBlock(u){if(!ON.adm||!okId(u))return;R('blocked/'+u).set({nick:((ON.pl[u]||{}).nick)||'',t:Date.now()}).then(()=>omsg('مسدود شد.')).catch(()=>omsg('انجام نشد.'))}
-function onUnblock(u){if(ON.adm&&okId(u))R('blocked/'+u).remove().catch(()=>omsg('انجام نشد.'))}
-function rulesM(r){modal('📜 قوانین بازی آنلاین',`<ol style="line-height:1.9;padding-inline-start:20px;margin:0 0 8px"><li>فحاشی، توهین، تهدید و محتوای نامناسب در چت ممنوع است.</li><li>اگر کسی فحش بدهد، ادمین می‌تواند او را از بخش آنلاین مسدود کند.</li><li>۶ سرور وجود دارد؛ هر بازیکن فقط در یک سرور و با یک کشور می‌تواند بازی کند.</li><li>هر کشور در هر سرور فقط یک صاحب دارد.</li><li>برای تغییر سرور باید از «تنظیمات» گزینهٔ تغییر سرور را بزنی؛ بازی آنلاین پاک می‌شود و از اول شروع می‌کنی.</li><li>تقلب و سوءاستفاده از باگ ممنوع است.</li></ol><button class="g" style="width:100%" onclick="onAcc(${r?1:0})">${r?'متوجه شدم':'قبول دارم و ادامه'}</button>`)}
-function onAcc(r){store('ma3_rules','1');r?onlineM():onMenu()}
-function onMenu(){if(!ON.db)return modal('🌍 آنلاین',ON.fail?'<p>به سرور آنلاین وصل نشد. فیلترشکن را روشن کن و صفحه را دوباره باز کن.</p>':'<p>در حال اتصال… چند ثانیه بعد دوباره امتحان کن.</p>');
-if(ON.blk[ON.uid])return modal('🚫 مسدود','<p>دسترسی شما به بخش آنلاین توسط ادمین مسدود شده است.</p>');
-if(!ld('ma3_rules'))return rulesM();
-if(ON.me){const c=BY[ON.me.c]||{f:'',n:''};return modal('🌍 بازی آنلاین',`<p>شما در <b>سرور ${fmt(ON.me.srv)}</b> با کشور <b>${c.f} ${c.n}</b> هستید.</p><button class="g" style="width:100%" onclick="onCont()">▶ ادامه بازی آنلاین</button><p style="font-size:12px;opacity:.8">برای تغییر سرور: تنظیمات ← تغییر سرور آنلاین (از اول شروع می‌شود).</p>`)}
-const cnt=n=>Object.values(ON.pl).filter(p=>p.srv==n).length;
-modal('🌍 انتخاب سرور',`<div class="row"><input id="onk" maxlength="16" placeholder="نام مستعار" value="${esc(ON.nick)}" oninput="onNick(this.value)" style="flex:1"><button onclick="rulesM()">📜 قوانین</button></div><div id="omsg" style="min-height:18px;color:var(--gd)"></div><div class="grid">${[1,2,3,4,5,6].map(n=>`<button onclick="onPick(${n})">🖥️ سرور ${fmt(n)}<br><small>${fmt(cnt(n))} بازیکن</small></button>`).join('')}</div><p style="font-size:12px;opacity:.8">هر نفر فقط یک سرور و یک کشور می‌تواند داشته باشد.</p>`)}
-function onPick(n){if(ON.nick.length<2)return omsg('اول یک نام مستعار (حداقل ۲ حرف) بنویس.');ON.pend=n;closeM();goPick()}
-const _sg=startGame;startGame=function(id){if(!ON.pend)return _sg(id);onClaim(id)};
-async function onClaim(id){const n=ON.pend,ref=R('claims/'+n+'_'+id);
-try{const r=await ref.transaction(cur=>{if(cur&&cur.owner!==ON.uid)return;return{owner:ON.uid,nick:ON.nick,srv:n,c:id,t:Date.now()}});
-if(!r.committed)return flash('این کشور در سرور '+fmt(n)+' قبلاً گرفته شده؛ کشور دیگری انتخاب کن.');
-await R('players/'+ON.uid).set({uid:ON.uid,nick:ON.nick,srv:n,c:id,t:Date.now()})}catch(e){return flash('اتصال به سرور برقرار نشد.')}
-ON.pend=null;ON.starting=1;_sg(id);S.online={srv:n};ON.starting=0;save();onScore(1)}
-const _save=save;save=function(){if(S&&(S.online||ON.starting))store('ma3_on',JSON.stringify(S));else _save()};
-const _day=day;day=function(){_day();if(S&&S.online&&S.day%10==0)onScore(1)};
-function onCont(){const d=ld('ma3_on');if(!d)return flash('بازی آنلاین ذخیره‌شده‌ای روی این دستگاه نیست. از تنظیمات سرور را عوض کن و از اول شروع کن.');try{S=JSON.parse(d)}catch(e){return}closeM();enter()}
-const _sm=showMenu;showMenu=function(){ON.pend=null;_sm();const b=document.querySelector('#menu .mb');if(b){const x=document.createElement('button');x.textContent='🌍 بازی آنلاین';x.onclick=onMenu;b.insertBefore(x,b.children[1])}};
-if($('menu').style.display!='none')showMenu();
-const _setM=setM;setM=function(){_setM();const m=$('mb');if(m&&ON.me){const r=document.createElement('div');r.className='row';r.innerHTML='<button class="r" onclick="onLeaveAsk()">🔄 تغییر سرور آنلاین (شروع از اول)</button>';m.appendChild(r)}};
-function onLeaveAsk(){cfm('با تغییر سرور، بازی آنلاین فعلی کاملاً پاک می‌شود و باید از اول شروع کنی. ادامه می‌دهید؟',onLeave)}
-async function onLeave(){const me=ON.me;if(!me)return;try{await R('claims/'+me.srv+'_'+me.c).remove();await R('board/'+ON.uid).remove();await R('players/'+ON.uid).remove()}catch(e){return flash('انجام نشد؛ دوباره تلاش کن.')}
-store('ma3_on','');clearTimeout(tm);curSpeed=0;S=null;ON.me=null;closeM();showMenu()}
-function onlineM(){if(!ON.db||!ON.me)return onMenu();const t=ON.tab;
-modal('🌍 آنلاین • سرور '+fmt(ON.me.srv),`<div class="chips"><button class="${t=='c'?'on':''}" onclick="ON.tab='c';onlineM()">💬 چت</button><button class="${t=='b'?'on':''}" onclick="ON.tab='b';onlineM()">🏆 رتبه‌بندی</button>${ON.adm||!ON.hasAdm?`<button class="${t=='a'?'on':''}" onclick="ON.tab='a';onlineM()">🛡️ ادمین</button>`:''}<button onclick="rulesM(1)">📜 قوانین</button></div><div id="omsg" style="min-height:18px;color:var(--gd)"></div>`+(t=='b'?`<div class="row"><button class="g" onclick="onScore()">📤 ثبت امتیاز من</button></div><div id="ob"></div>`:t=='a'?`<div id="oa"></div>`:`<div id="ol" style="max-height:28vh;overflow:auto"></div><div class="row"><input id="om" maxlength="200" placeholder="پیام…" style="flex:1" onkeydown="if(event.key=='Enter')onSend()"><button class="g" onclick="onSend()">ارسال</button></div>`));onPaint()}
-async function onScore(q){if(!S||!S.online||!ON.me)return;const c=BY[S.c];
-try{await R('board/'+ON.uid).set({uid:ON.uid,srv:ON.me.srv,nick:ON.me.nick,f:c.f,cn:c.n,score:Math.round(score(S.c,'all')),day:S.day,t:Date.now()});if(!q)omsg('امتیاز ثبت شد ✅')}catch(e){if(!q)omsg('ثبت نشد.')}}
-async function onSend(){const i=$('om');if(!i||!ON.me)return;const t=i.value.trim();if(!t)return;if(ON.blk[ON.uid])return omsg('شما مسدود شده‌اید.');if(Date.now()-ON.last<3000)return omsg('کمی صبر کن.');ON.last=Date.now();i.value='';
-try{await R('chat/'+ON.me.srv).push({uid:ON.uid,nick:ON.me.nick,f:S?BY[S.c].f:'🌐',text:t.slice(0,200),t:Date.now()})}catch(e){omsg('ارسال نشد.')}}
-
 </script>
 <script>
 /* ===== افزونه‌ی نسخه‌ی پیشرفته: رویدادها و دستاوردهای تازه ===== */
@@ -1502,56 +1444,7 @@ const TOUR=[['🌍 خوش آمدید!','شما فرمانروای یک کشور 
 function tourM(i){i=i||0;const s=TOUR[i],n=TOUR.length;modal(s[0]+' ('+fmt(i+1)+' از '+fmt(n)+')','<p style="line-height:1.9">'+s[1]+'</p><div class="row">'+(i?`<button onclick="tourM(${i-1})">قبلی</button>`:'<button onclick="tourEnd()">رد کردن</button>')+(i<n-1?`<button class="g" onclick="tourM(${i+1})">بعدی</button>`:'<button class="g" onclick="tourEnd()">شروع بازی ▶</button>')+'</div>')}
 function tourEnd(){try{S.tourDone=1;save()}catch(e){}closeM();if(S)setSpeed(1)}
 tutM=function(){tourM(0)};
-const _sg18=startGame;startGame=function(id){const on=!!(ON&&ON.pend);const r=_sg18(id);if(!on)setTimeout(()=>tourM(0),500);return r};
+const _sg18=startGame;startGame=function(id){const r=_sg18(id);setTimeout(()=>tourM(0),500);return r};
 
-/* ===== مرحله ۲۰: اتصال آنلاین با زمان‌سنج و دکمه تلاش دوباره ===== */
-const ERRH={'auth/operation-not-allowed':'ورود ناشناس (Anonymous) در پروژه Firebase روشن نیست.','auth/admin-restricted-operation':'ورود ناشناس (Anonymous) در پروژه Firebase روشن نیست.','auth/network-request-failed':'شبکه یا فیلترشکن اجازه اتصال به Google/Firebase را نمی‌دهد. فیلترشکن دیگری یا حالت «کل دستگاه» را امتحان کنید.','auth/operation-not-supported-in-this-environment':'بازی از حافظه گوشی (file://) باز شده و Firebase اینجا ورود را قبول نمی‌کند؛ صفحه باید از یک آدرس https باز شود.','auth/unauthorized-domain':'آدرسی که بازی از آن باز شده در Firebase مجاز نیست (Authentication ← Settings ← Authorized domains).','script':'فایل‌های Firebase از هیچ‌کدام از سه منبع بارگذاری نشدند. اگر بازی را داخل خود اپ Claude باز کرده‌اید، فایل را دانلود و در Chrome باز کنید.','script-timeout':'دریافت فایل‌های Firebase از gstatic.com بیش از ۱۵ ثانیه طول کشید؛ فیلترشکن کند است یا این دامنه را عبور نمی‌دهد.','signin-timeout':'ورود به Firebase پاسخ نداد؛ دامنه‌های Google با فیلترشکن شما باز نیستند، یا بازی از حافظه گوشی (file://) باز شده است.'};
-const TO=(p,ms,code)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code}),ms))]);
-async function onLoadAny(n){const U=[`https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`,`https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-${n}-compat.js`,`https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-${n}-compat.min.js`];let last;for(const u of U){try{await TO(onLoad(u),10000,'script-timeout');return}catch(e){last=e}}throw last}
-async function onConn(){const tk=ON.tk=(ON.tk||0)+1,rr=()=>{try{if($('modal').style.display=='flex'&&$('mt').textContent.includes('آنلاین'))onMenu()}catch(e){}},stp=t=>{if(tk!=ON.tk)return;ON.step=t;rr()};
-ON.fail=0;ON.err='';ON.busy=1;
-try{const b='https://www.gstatic.com/firebasejs/10.12.2/';
-for(const n of['app','auth','database'])if(n=='app'?!window.firebase:!firebase[n]){stp('دریافت فایل Firebase ('+n+')');try{await onLoadAny(n)}catch(e){throw e&&e.code=='script-timeout'?e:{code:'script'}}}
-stp('ساخت اتصال');if(!firebase.apps.length){firebase.initializeApp(FBCFG);firebase.auth().onAuthStateChanged(u=>{if(u&&!ON.db){ON.uid=u.uid;ON.db=(()=>{try{firebase.database.INTERNAL.forceLongPolling()}catch(e){}return firebase.database()})();onSub()}})}
-const a=firebase.auth();if(!a.currentUser){stp('ورود به سرور');try{await TO(a.signInAnonymously(),12000,'signin-timeout')}catch(e){if(e&&(e.code=='auth/operation-not-supported-in-this-environment'||e.code=='signin-timeout')){stp('تلاش با ذخیره موقت');await TO(a.setPersistence(firebase.auth.Auth.Persistence.SESSION).then(()=>a.signInAnonymously()),12000,'signin-timeout')}else throw e}}
-}catch(e){if(tk==ON.tk){ON.fail=1;ON.err=(e&&e.code)||String(e&&e.message||e)}}
-if(tk==ON.tk&&ON.fail){stp('بررسی دامنه‌ها');const pr=async u=>{try{await TO(fetch('https://'+u,{mode:'no-cors',cache:'no-store'}),6000,'t');return '✅ '+u}catch(e){return '❌ '+u}};ON.dg=[location.protocol+' (آدرس: '+location.href.slice(0,24)+')'].concat(await Promise.all(['identitytoolkit.googleapis.com','securetoken.googleapis.com','sgfhkx-690fc-default-rtdb.firebaseio.com','www.gstatic.com','cdn.jsdelivr.net'].map(pr)))}
-if(tk==ON.tk){ON.busy=0;rr()}}
-const _om19=onMenu;onMenu=function(){if(ON.db)return _om19();if(!ON.busy&&!ON.auto){ON.auto=1;onConn()}
-modal('🌍 آنلاین',(ON.busy?'<p>در حال اتصال… <b>'+(ON.step||'')+'</b></p><p style="font-size:12px;opacity:.8">اگر چند ثانیه گذشت و تغییری نکرد، دکمه زیر را بزن.</p>':'<p>اتصال برقرار نشد.</p><p style="font-size:12px;color:var(--gd)">'+(ERRH[ON.err]||'')+'</p><p style="font-size:11px;opacity:.7;direction:ltr;text-align:left">'+esc(ON.err||'')+'</p>'+(ON.dg?'<p style="font-size:11px;direction:ltr;text-align:left;opacity:.85">'+ON.dg.map(esc).join('<br>')+'</p>':''))+'<button class="g" style="width:100%" onclick="ON.auto=0;ON.busy=0;ON.tk=(ON.tk||0)+1;onMenu()">🔄 تلاش دوباره</button>')};
-
-/* ===== مرحله ۲۳: ادمین‌ها، VIP، سرورهای ۵ و ۶، نام غیرتکراری ===== */
-const nk=n=>encodeURIComponent(String(n).trim().toLowerCase()).replace(/\./g,'%2E');
-const cityAnimOk=()=>!(S&&S.online)||[5,6].includes(S.online.srv);
-const VIPP={30:'',90:''},VIPC='';
-const vipExp=u=>{const v=(ON.vips||{})[u];return v===true?9e15:(typeof v=='number'?v:0)};
-const vipOk=()=>ON.adm||vipExp(ON.uid)>Date.now();
-const vipDays=u=>Math.ceil((vipExp(u)-Date.now())/864e5);
-function vipEnd(){modal('⭐ اشتراک VIP تمام شده','<p>دسترسی به سرور '+fmt(ON.me.srv)+' فقط برای بازیکنان VIP است. برای تمدید با ادمین تماس بگیر'+(VIPC?' ('+esc(VIPC)+')':'')+'؛ یا سرور را عوض کن (بازی از اول شروع می‌شود).</p><button class="r" style="width:100%" onclick="onLeaveAsk()">🔄 تغییر سرور</button>')}
-function vipInfo(){modal('💎 اشتراک VIP','<p style="line-height:1.9">سرور ۵ و ۶ ویژهٔ VIP است و انیمیشن زندهٔ شهر (ماشین‌ها، کشتی‌ها، مردم و آب) فقط در همین دو سرور فعال است.</p>'+[30,90].map(d=>`<div class="row"><span>⭐ VIP ${fmt(d)} روزه</span><b>${VIPP[d]?esc(VIPP[d]):'—'}</b></div>`).join('')+'<p style="font-size:12px;opacity:.8">برای خرید با ادمین تماس بگیر'+(VIPC?': '+esc(VIPC):'')+'.</p>')}
-function vipSub(){if(ON.vs||!ON.db)return;ON.vs=1;R('vips').on('value',s=>{ON.vips=s.val()||{};ON.vl=1;try{plL()}catch(e){}});R('admins').on('value',s=>{ON.adms=s.val()||{};try{plL()}catch(e){}})}
-function vipMark(){document.querySelectorAll('#mb button[onclick^="onPick(5"],#mb button[onclick^="onPick(6"]').forEach(b=>{b.innerHTML=b.innerHTML.replace('🖥️','👑')+(vipOk()?'':'<br><small>🔒 فقط VIP</small>')});const g=document.querySelector('#mb button[onclick^="onPick(5"]');if(g&&!document.getElementById('vi')){g.parentNode.insertAdjacentHTML('afterend','<div id="vi" class="row"><button onclick="vipInfo()">💎 اشتراک VIP'+(vipExp(ON.uid)>Date.now()&&!ON.adm?' • '+(vipExp(ON.uid)>=9e15?'نامحدود':fmt(vipDays(ON.uid))+' روز مانده'):'')+'</button></div>')}}
-const _om23=onMenu;onMenu=function(){if(ON.db)vipSub();if(ON.db&&ON.me&&ON.me.srv>=5&&ON.vl&&!vipOk())return vipEnd();const r=_om23();if(ON.db)vipMark();return r};const _oco=onCont;onCont=function(){if(ON.me&&ON.me.srv>=5&&ON.vl&&!vipOk())return vipEnd();_oco()};
-const _op23=onPick;onPick=function(n){const k=nk(ON.nick);if(Object.values(ON.pl).some(p=>p.uid!=ON.uid&&nk(p.nick||'')==k))return omsg('این نام مستعار قبلاً گرفته شده؛ نام دیگری بنویس.');if(n>=5&&!vipOk())return omsg('سرور '+fmt(n)+' فقط برای بازیکنان VIP است.');_op23(n)};
-const _oc23=onClaim;onClaim=async function(id){try{const r=await Promise.race([R('nicks/'+nk(ON.nick)).transaction(c=>{if(c&&c!==ON.uid)return;return ON.uid}),new Promise((_,j)=>setTimeout(j,4000))]);if(!r.committed){ON.pend=null;showMenu();return flash('این نام مستعار قبلاً گرفته شده؛ نام دیگری بگذار.')}}catch(e){}return _oc23(id)};
-const _ol23=onLeave;onLeave=async function(){try{if(ON.me)await R('nicks/'+nk(ON.me.nick)).remove()}catch(e){}return _ol23()};
-function plM(){modal('👥 مدیریت بازیکنان','<input id="plq" placeholder="جستجوی نام مستعار" oninput="plL()" style="width:100%"><div id="pll" style="margin-top:8px"></div>');plL()}
-function plL(){if(!$('pll'))return;const q=($('plq').value||'').trim().toLowerCase(),A=ON.adms||{};$('pll').innerHTML=Object.values(ON.pl).filter(p=>p.uid&&okId(p.uid)&&(p.nick||'').toLowerCase().includes(q)).slice(0,40).map(p=>{const e=vipExp(p.uid),on=e>Date.now();return`<div class="row" style="flex-wrap:wrap"><span>${esc(p.nick||'؟')} <small>سرور ${fmt(p.srv)}${A[p.uid]?' • 👑 ادمین':''}${on?' • ⭐ VIP '+(e>=9e15?'نامحدود':fmt(vipDays(p.uid))+' روز'):''}</small></span><button onclick="setV('${p.uid}',30)">⭐ ۳۰ روز</button><button onclick="setV('${p.uid}',90)">⭐ ۹۰ روز</button>${on?`<button onclick="setV('${p.uid}',0)">حذف VIP</button>`:''}${A[p.uid]?'':`<button onclick="setA('${p.uid}')">👑 ادمین</button>`}</div>`}).join('')||'بازیکنی پیدا نشد.'}
-function setV(u,d){if(!ON.adm||!okId(u))return;const e=vipExp(u),base=e>Date.now()&&e<9e15?e:Date.now();(d?R('vips/'+u).set(base+d*864e5):R('vips/'+u).remove()).then(()=>flash('انجام شد ✅')).catch(()=>flash('انجام نشد؛ قواعد Firebase اجازه نمی‌دهد.'))}
-function setA(u){if(!ON.adm||!okId(u))return;cfm('این بازیکن ادمین شود؟ او هم می‌تواند افراد را مسدود کند.',()=>R('admins/'+u).set(true).then(()=>flash('ادمین شد ✅')).catch(()=>flash('انجام نشد؛ قواعد Firebase اجازه نمی‌دهد.')))}
-const _pt23=onPaint;onPaint=function(){_pt23();const a=$('oa');if(a&&ON.adm)a.insertAdjacentHTML('afterbegin','<button class="g" style="width:100%;margin-bottom:8px" onclick="plM()">👥 مدیریت بازیکنان (VIP و ادمین)</button>')};
-
-/* ===== مرحله ۲۵: همگام‌سازی صفحه بعد از شروع آنلاین + نوار خطا ===== */
-(()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#5a1111;color:#fff;font:11px monospace;padding:4px 8px;display:none;direction:ltr;text-align:left;max-height:30vh;overflow:auto';b.onclick=()=>{b.style.display='none'};document.body.appendChild(b);const sh=m=>{b.style.display='block';b.textContent=(m+'\n'+b.textContent).slice(0,600)};addEventListener('error',e=>sh((e.message||'error')+' @'+(e.lineno||'')+':'+(e.colno||'')));addEventListener('unhandledrejection',e=>sh('promise: '+((e.reason&&e.reason.message)||e.reason)))})();
-const modalMsg=h=>modal('⚠️ شروع بازی آنلاین انجام نشد','<p style="line-height:1.9;font-size:13px">'+h+'</p><button class="g" style="width:100%" onclick="closeM()">باشه</button>');
-async function dbDiag(){const o=[];try{const c=await new Promise(res=>{const rf=firebase.database().ref('.info/connected'),f=x=>{if(x.val()){rf.off('value',f);res(true)}};rf.on('value',f);setTimeout(()=>{rf.off('value',f);res(false)},4000)});o.push('connected='+c)}catch(e){o.push('connected=err')}
-try{const t=await firebase.auth().currentUser.getIdToken(),r=await Promise.race([fetch(FBCFG.databaseURL+'/.json?shallow=true&auth='+t),new Promise((_,j)=>setTimeout(()=>j({code:'TIMEOUT'}),8000))]);o.push('REST '+r.status+' '+esc((await r.text()).slice(0,90)))}catch(e){o.push('REST err '+esc(String(e.code||e.message)))}return o.join('<br>')}
-onClaim=async function(id){const n=ON.pend,st=[],TT=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code:'TIMEOUT'}),ms))]);
-const step=async(nm,fn)=>{try{const r=await TT(fn(),8000);st.push('✅ '+nm);return r}catch(e){st.push('❌ '+nm+': '+esc(String((e&&(e.code||e.message))||e)));throw e}};
-try{try{const r=await step('نام مستعار',()=>R('nicks/'+nk(ON.nick)).transaction(c=>{if(c&&c!==ON.uid)return;return ON.uid}));if(!r.committed){ON.pend=null;showMenu();return modalMsg('این نام مستعار قبلاً گرفته شده؛ نام دیگری بگذار.')}}catch(e){}
-const r2=await step('ثبت کشور',()=>R('claims/'+n+'_'+id).transaction(cur=>{if(cur&&cur.owner!==ON.uid)return;return{owner:ON.uid,nick:ON.nick,srv:n,c:id,t:Date.now()}}));
-if(!r2.committed)return modalMsg('این کشور در سرور '+fmt(n)+' قبلاً گرفته شده؛ کشور دیگری انتخاب کن.');
-await step('ثبت بازیکن',()=>R('players/'+ON.uid).set({uid:ON.uid,nick:ON.nick,srv:n,c:id,t:Date.now()}))}catch(e){modalMsg('در حال بررسی اتصال به پایگاه داده…');const d=await dbDiag();return modalMsg('خطا در شروع بازی آنلاین:<br><span dir="ltr" style="display:block;text-align:left;font-size:12px">'+st.join('<br>')+'<br>'+d+'</span>')}
-try{ON.pend=null;ON.starting=1;_sg(id);S.online={srv:n};ON.starting=0;save();onScore(1);enter()}catch(e){ON.starting=0;modalMsg('خطا هنگام ساخت بازی: '+esc(String(e&&e.message||e)))}};
 </script>
 </body></html>
