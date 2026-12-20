@@ -1519,5 +1519,20 @@ if(tk==ON.tk&&ON.fail){stp('بررسی دامنه‌ها');const pr=async u=>{tr
 if(tk==ON.tk){ON.busy=0;rr()}}
 const _om19=onMenu;onMenu=function(){if(ON.db)return _om19();if(!ON.busy&&!ON.auto){ON.auto=1;onConn()}
 modal('🌍 آنلاین',(ON.busy?'<p>در حال اتصال… <b>'+(ON.step||'')+'</b></p><p style="font-size:12px;opacity:.8">اگر چند ثانیه گذشت و تغییری نکرد، دکمه زیر را بزن.</p>':'<p>اتصال برقرار نشد.</p><p style="font-size:12px;color:var(--gd)">'+(ERRH[ON.err]||'')+'</p><p style="font-size:11px;opacity:.7;direction:ltr;text-align:left">'+esc(ON.err||'')+'</p>'+(ON.dg?'<p style="font-size:11px;direction:ltr;text-align:left;opacity:.85">'+ON.dg.map(esc).join('<br>')+'</p>':''))+'<button class="g" style="width:100%" onclick="ON.auto=0;ON.busy=0;ON.tk=(ON.tk||0)+1;onMenu()">🔄 تلاش دوباره</button>')};
+
+/* ===== مرحله ۲۳: ادمین‌ها، VIP، سرورهای ۵ و ۶، نام غیرتکراری ===== */
+const nk=n=>encodeURIComponent(String(n).trim().toLowerCase()).replace(/\./g,'%2E');
+const vipOk=()=>ON.adm||(ON.vips||{})[ON.uid]===true;
+function vipSub(){if(ON.vs||!ON.db)return;ON.vs=1;R('vips').on('value',s=>{ON.vips=s.val()||{};try{plL()}catch(e){}});R('admins').on('value',s=>{ON.adms=s.val()||{};try{plL()}catch(e){}})}
+function vipMark(){document.querySelectorAll('#mb button[onclick^="onPick(5"],#mb button[onclick^="onPick(6"]').forEach(b=>{b.innerHTML=b.innerHTML.replace('🖥️','👑')+(vipOk()?'':'<br><small>🔒 فقط VIP</small>')})}
+const _om23=onMenu;onMenu=function(){if(ON.db)vipSub();const r=_om23();if(ON.db)vipMark();return r};
+const _op23=onPick;onPick=function(n){const k=nk(ON.nick);if(Object.values(ON.pl).some(p=>p.uid!=ON.uid&&nk(p.nick||'')==k))return omsg('این نام مستعار قبلاً گرفته شده؛ نام دیگری بنویس.');if(n>=5&&!vipOk())return omsg('سرور '+fmt(n)+' فقط برای بازیکنان VIP است.');_op23(n)};
+const _oc23=onClaim;onClaim=async function(id){try{const r=await R('nicks/'+nk(ON.nick)).transaction(c=>{if(c&&c!==ON.uid)return;return ON.uid});if(!r.committed){ON.pend=null;showMenu();return flash('این نام مستعار قبلاً گرفته شده؛ نام دیگری بگذار.')}}catch(e){}return _oc23(id)};
+const _ol23=onLeave;onLeave=async function(){try{if(ON.me)await R('nicks/'+nk(ON.me.nick)).remove()}catch(e){}return _ol23()};
+function plM(){modal('👥 مدیریت بازیکنان','<input id="plq" placeholder="جستجوی نام مستعار" oninput="plL()" style="width:100%"><div id="pll" style="margin-top:8px"></div>');plL()}
+function plL(){if(!$('pll'))return;const q=($('plq').value||'').trim().toLowerCase(),v=ON.vips||{},A=ON.adms||{};$('pll').innerHTML=Object.values(ON.pl).filter(p=>p.uid&&okId(p.uid)&&(p.nick||'').toLowerCase().includes(q)).slice(0,40).map(p=>`<div class="row"><span>${esc(p.nick||'؟')} <small>سرور ${fmt(p.srv)}${A[p.uid]?' • 👑 ادمین':''}${v[p.uid]?' • ⭐ VIP':''}</small></span><button onclick="setV('${p.uid}',${v[p.uid]?0:1})">${v[p.uid]?'حذف VIP':'⭐ VIP'}</button>${A[p.uid]?'':`<button onclick="setA('${p.uid}')">👑 ادمین</button>`}</div>`).join('')||'بازیکنی پیدا نشد.'}
+function setV(u,on){if(!ON.adm||!okId(u))return;(on?R('vips/'+u).set(true):R('vips/'+u).remove()).then(()=>flash('انجام شد ✅')).catch(()=>flash('انجام نشد؛ قواعد Firebase اجازه نمی‌دهد.'))}
+function setA(u){if(!ON.adm||!okId(u))return;cfm('این بازیکن ادمین شود؟ او هم می‌تواند افراد را مسدود کند.',()=>R('admins/'+u).set(true).then(()=>flash('ادمین شد ✅')).catch(()=>flash('انجام نشد؛ قواعد Firebase اجازه نمی‌دهد.')))}
+const _pt23=onPaint;onPaint=function(){_pt23();const a=$('oa');if(a&&ON.adm)a.insertAdjacentHTML('afterbegin','<button class="g" style="width:100%;margin-bottom:8px" onclick="plM()">👥 مدیریت بازیکنان (VIP و ادمین)</button>')};
 </script>
 </body></html>
