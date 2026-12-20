@@ -951,7 +951,7 @@ let ON={db:null,uid:null,adm:false,hasAdm:false,fail:0,tab:'c',chat:[],board:[],
 const R=p=>ON.db.ref(p),okId=u=>/^[\w-]+$/.test(String(u));
 function onLoad(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
 (async()=>{try{const b='https://www.gstatic.com/firebasejs/10.12.2/';await onLoad(b+'firebase-app-compat.js');await onLoad(b+'firebase-auth-compat.js');await onLoad(b+'firebase-database-compat.js');
-firebase.initializeApp(FBCFG);firebase.auth().onAuthStateChanged(u=>{if(u&&!ON.db){ON.uid=u.uid;ON.db=firebase.database();onSub()}});await firebase.auth().signInAnonymously()}catch(e){ON.fail=1}})();
+firebase.initializeApp(FBCFG);firebase.auth().onAuthStateChanged(u=>{if(u&&!ON.db){ON.uid=u.uid;ON.db=(()=>{try{firebase.database.INTERNAL.forceLongPolling()}catch(e){}return firebase.database()})();onSub()}});await firebase.auth().signInAnonymously()}catch(e){ON.fail=1}})();
 function onSub(){
 R('players').on('value',s=>{ON.pl=s.val()||{};ON.me=ON.pl[ON.uid]||null;onChatSub();onPaint()});
 R('blocked').on('value',s=>{ON.blk=s.val()||{};onPaint()});
@@ -1512,7 +1512,7 @@ async function onConn(){const tk=ON.tk=(ON.tk||0)+1,rr=()=>{try{if($('modal').st
 ON.fail=0;ON.err='';ON.busy=1;
 try{const b='https://www.gstatic.com/firebasejs/10.12.2/';
 for(const n of['app','auth','database'])if(n=='app'?!window.firebase:!firebase[n]){stp('دریافت فایل Firebase ('+n+')');try{await onLoadAny(n)}catch(e){throw e&&e.code=='script-timeout'?e:{code:'script'}}}
-stp('ساخت اتصال');if(!firebase.apps.length){firebase.initializeApp(FBCFG);firebase.auth().onAuthStateChanged(u=>{if(u&&!ON.db){ON.uid=u.uid;ON.db=firebase.database();onSub()}})}
+stp('ساخت اتصال');if(!firebase.apps.length){firebase.initializeApp(FBCFG);firebase.auth().onAuthStateChanged(u=>{if(u&&!ON.db){ON.uid=u.uid;ON.db=(()=>{try{firebase.database.INTERNAL.forceLongPolling()}catch(e){}return firebase.database()})();onSub()}})}
 const a=firebase.auth();if(!a.currentUser){stp('ورود به سرور');try{await TO(a.signInAnonymously(),12000,'signin-timeout')}catch(e){if(e&&(e.code=='auth/operation-not-supported-in-this-environment'||e.code=='signin-timeout')){stp('تلاش با ذخیره موقت');await TO(a.setPersistence(firebase.auth.Auth.Persistence.SESSION).then(()=>a.signInAnonymously()),12000,'signin-timeout')}else throw e}}
 }catch(e){if(tk==ON.tk){ON.fail=1;ON.err=(e&&e.code)||String(e&&e.message||e)}}
 if(tk==ON.tk&&ON.fail){stp('بررسی دامنه‌ها');const pr=async u=>{try{await TO(fetch('https://'+u,{mode:'no-cors',cache:'no-store'}),6000,'t');return '✅ '+u}catch(e){return '❌ '+u}};ON.dg=[location.protocol+' (آدرس: '+location.href.slice(0,24)+')'].concat(await Promise.all(['identitytoolkit.googleapis.com','securetoken.googleapis.com','sgfhkx-690fc-default-rtdb.firebaseio.com','www.gstatic.com','cdn.jsdelivr.net'].map(pr)))}
