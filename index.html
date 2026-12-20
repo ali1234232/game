@@ -1540,5 +1540,9 @@ function plL(){if(!$('pll'))return;const q=($('plq').value||'').trim().toLowerCa
 function setV(u,d){if(!ON.adm||!okId(u))return;const e=vipExp(u),base=e>Date.now()&&e<9e15?e:Date.now();(d?R('vips/'+u).set(base+d*864e5):R('vips/'+u).remove()).then(()=>flash('انجام شد ✅')).catch(()=>flash('انجام نشد؛ قواعد Firebase اجازه نمی‌دهد.'))}
 function setA(u){if(!ON.adm||!okId(u))return;cfm('این بازیکن ادمین شود؟ او هم می‌تواند افراد را مسدود کند.',()=>R('admins/'+u).set(true).then(()=>flash('ادمین شد ✅')).catch(()=>flash('انجام نشد؛ قواعد Firebase اجازه نمی‌دهد.')))}
 const _pt23=onPaint;onPaint=function(){_pt23();const a=$('oa');if(a&&ON.adm)a.insertAdjacentHTML('afterbegin','<button class="g" style="width:100%;margin-bottom:8px" onclick="plM()">👥 مدیریت بازیکنان (VIP و ادمین)</button>')};
+
+/* ===== مرحله ۲۵: همگام‌سازی صفحه بعد از شروع آنلاین + نوار خطا ===== */
+(()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#5a1111;color:#fff;font:11px monospace;padding:4px 8px;display:none;direction:ltr;text-align:left;max-height:30vh;overflow:auto';b.onclick=()=>{b.style.display='none'};document.body.appendChild(b);const sh=m=>{b.style.display='block';b.textContent=(m+'\n'+b.textContent).slice(0,600)};addEventListener('error',e=>sh((e.message||'error')+' @'+(e.lineno||'')+':'+(e.colno||'')));addEventListener('unhandledrejection',e=>sh('promise: '+((e.reason&&e.reason.message)||e.reason)))})();
+const _oc25=onClaim;onClaim=async function(id){await _oc25(id);try{if(S&&S.online&&S.c==id)enter()}catch(e){}};
 </script>
 </body></html>
